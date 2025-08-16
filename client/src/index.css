@@ -1,0 +1,71 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------- Theme (Orange + Teal), Light/Dark ---------- */
+:root {
+  --bg: 255 255 255;
+  --card: 255 255 255;
+  --text: 17 24 39;
+}
+
+.dark {
+  --bg: 15 23 42;
+  --card: 30 41 59;
+  --text: 241 245 249;
+}
+
+html, body, #root { height: 100%; }
+
+@layer base {
+  body {
+    @apply bg-[rgb(var(--bg))] text-[rgb(var(--text))] antialiased;
+  }
+}
+
+/* ---------- Design System (Compact) ---------- */
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center rounded-xl px-3.5 py-2 text-sm font-medium
+           shadow-soft transition will-change-transform
+           hover:scale-[1.005] active:scale-[0.995] focus-visible:outline-none;
+  }
+  .btn-primary {
+    @apply btn bg-orange-600 text-white hover:bg-orange-500
+           focus-visible:ring-2 focus-visible:ring-orange-500;
+  }
+  .btn-accent {
+    @apply btn bg-teal-600 text-white hover:bg-teal-500
+           focus-visible:ring-2 focus-visible:ring-teal-500;
+  }
+  .btn-outline {
+    @apply btn border border-slate-300 text-slate-700 hover:bg-slate-50
+           dark:text-slate-100 dark:border-slate-600 dark:hover:bg-slate-700/50;
+  }
+  .card {
+    @apply rounded-xl bg-[rgb(var(--card))] shadow-soft ring-1 ring-black/5 p-4;
+  }
+  .input {
+    @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm outline-none
+           transition focus:ring-2 focus:ring-orange-500
+           dark:bg-slate-800 dark:border-slate-600;
+  }
+  .label {
+    @apply text-xs font-medium text-slate-600 dark:text-slate-300;
+  }
+  .chip {
+    @apply inline-flex items-center rounded-full bg-orange-50 px-2 py-0.5 text-xs font-medium text-orange-700
+           dark:bg-orange-500/10 dark:text-orange-200;
+  }
+  .tight-stack > * + * { @apply mt-3; }
+  .tight-list > * + *  { @apply mt-2; }
+}
+
+/* ---------- Utilities ---------- */
+@layer utilities {
+  .shadow-soft { box-shadow: 0 10px 25px rgba(0,0,0,0.05); }
+  .accent-orange { @apply accent-orange-600; }
+  .accent-teal   { @apply accent-teal-600; }
+  .trim-section  { @apply py-4; }
+  .trim-block    { @apply mb-4; }
+}
